@@ -4,7 +4,14 @@ The question that I want to investigate today:
 
 How good is bill text summary for top 10 most downloaded summarization models?
 
-To find out let's use random bill from [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) dataset.
+# Summary aka TL;DR
+
+The quality of the model generated summary vary...so say the least and the results will be even more different when bill text will be very short (few sentences) or very long > 5000 ch.
+The next steps would be find the model that works the best with [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) dataset and possibly fine tune it to get better results.
+
+# Bill information
+
+To find out the answer to our question let's use random bill from [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) dataset.
 
 Test bill `117_s142_is` 
 
@@ -99,7 +106,3 @@ Generated summary:
 Generated summary:
 
 > nThis Act may be cited as the Global Health, Empowerment and Rights Act. Foreign nongovernmental organizations (1) shall not be ineligible for such assistance solely on the basis of health or medical services, including counseling and referral services, provided by such organizations with non-United States Government funds if such services do not violate the laws of the country in which they are being provided and would not violate United States Federal law if provided in the United States.
-
-# Closing notes
-
-The quality of the model generated summary vary so say the least and the results will be even more different when bill text will be very short (few sentences) or very long > 5000 ch.
