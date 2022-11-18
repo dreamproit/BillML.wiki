@@ -1,0 +1,105 @@
+# Introduction
+
+The question that I want to investigate today:
+
+How good is bill text summary for top 10 most downloaded summarization models?
+
+To find out let's use random bill from [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) dataset.
+
+Test bill `117_s142_is` 
+
+### Text:
+
+> 1. Short title \nThis Act may be cited as the Global Health, Empowerment and Rights Act. 2. Assistance for\t\t\t foreign nongovernmental organizations under part I of the Foreign Assistance Act of 1961 \nNotwithstanding any other provision of law, regulation, or policy, in determining eligibility for assistance authorized under part I of the Foreign Assistance Act of 1961 ( 22 U.S.C. 2151 et seq.), foreign nongovernmental organizations— (1) shall not be ineligible for such assistance solely on the basis of health or medical services, including counseling and referral services, provided by such organizations with non-United States Government funds if such services do not violate the laws of the country in which they are being provided and would not violate United States Federal law if provided in the United States; and (2) shall not be subject to requirements relating to the use of non-United States Government funds for advocacy and lobbying activities other than those that apply to United States nongovernmental organizations receiving assistance under part I of such Act.
+
+`text_len - 1082`
+
+### Human summary:
+
+> Global Health, Empowerment and Rights Act\n\nThis bill establishes that a foreign nongovernmental organization shall not be disqualified from receiving certain U.S. international development assistance solely because the organization provides medical services using non-U.S. government funds if the medical services are legal in both the United States and the country in which they are being provided. Such foreign organizations shall not be subject to requirements relating to their use of non-U.S. funds for advocacy or lobbying activities, other than those that apply to U.S. nongovernmental organizations.\n\nCurrent U.S. policy prohibits various foreign assistance from going to a foreign nongovernmental organization unless it agrees to not perform or actively promote abortions.
+
+`summary_len - 781`
+
+And make summaries for this bill text with top 10 most downloaded summarization models.
+
+# Models summaries
+
+## 1. [facebook/bart-large-cnn](https://huggingface.co/facebook/bart-large-cnn)
+
+Generated summary:
+
+> This Act may be cited as the Global Health, Empowerment and Rights Act. It applies to foreign nongovernmental organizations under part I of the Foreign Assistance Act of 1961 ( 22 U.S.C. 2151 et seq.) It does not apply to non-United States Government funds used for advocacy and lobbying activities.
+
+## 2. [sshleifer/distilbart-xsum-12-3](https://huggingface.co/sshleifer/distilbart-xsum-12-3)
+
+Generated summary:
+
+> The US Congress has passed a bill to allow foreign nongovernmental organizations to receive assistance under part I of the Foreign Assistance Act of 1961.
+
+## 3. [sshleifer/distilbart-cnn-12-6](https://huggingface.co/sshleifer/distilbart-cnn-12-6)
+
+Generated summary:
+
+> The Act may be cited as the Global Health, Empowerment and Rights Act . It applies to foreign nongovernmental organizations receiving assistance under part I of the Foreign Assistance Act of 1961 . The Act does not apply to the use of non-United States Government funds for advocacy and lobbying activities .
+
+## 4. [philschmid/bart-large-cnn-samsum](https://huggingface.co/philschmid/bart-large-cnn-samsum)
+
+Generated summary:
+
+> This Act may be cited as the Global Health, Empowerment and Rights Act. It provides assistance for foreign nongovernmental organizations under part I of the Foreign Assistance Act of 1961 (22 U.S.C. 2151 et. seq.) They are not ineligible for such assistance solely on the basis of health or medical services provided by them with non-United States Government funds.
+
+## 5. [google/pegasus-xsum](https://huggingface.co/google/pegasus-xsum)
+
+Generated summary:
+
+> Title: Global Health, Empowerment and Rights Act
+
+## 6. [csebuetnlp/mT5_multilingual_XLSum](https://huggingface.co/csebuetnlp/mT5_multilingual_XLSum)
+
+Generated summary:
+
+> The Foreign Assistance Act has been published by the US Department of Justice. Here is a summary of the rules and regulations surrounding the Act.
+
+## 7. [pszemraj/long-t5-tglobal-base-16384-book-summary](https://huggingface.co/pszemraj/long-t5-tglobal-base-16384-book-summary)
+
+Generated summary:
+
+> This Act amends the Foreign Aid Act of 1961 to provide for the use of funds from foreign governments to provide assistance to "united states government" nongovernmental organizations in determining whether or not they are eligible for assistance.
+
+## 8. [google/pegasus-cnn_dailymail](https://huggingface.co/google/pegasus-cnn_dailymail)
+
+Generated summary:
+
+> This Act may be cited as the Global Health, Empowerment and Rights Act.<n>Foreign nongovernmental organizations (non-U.S. NGOs) may receive assistance under part I of the Foreign Assistance Act of 1961 ( 22 U.S.C. 2151 et seq.)
+
+## 9. [knkarthick/MEETING_SUMMARY](https://huggingface.co/knkarthick/MEETING_SUMMARY)
+
+Generated summary:
+
+> The Global Health, Empowerment and Rights Act provides that foreign nongovernmental organizations eligible for assistance under part I of the Foreign Assistance Act of 1961 (22 U.S.C. 2151 et seq.) shall not be excluded from such assistance solely on the basis of health or medical
+
+## 10. [google/pegasus-large](https://huggingface.co/google/pegasus-large)
+
+Generated summary:
+
+> 2151 et seq.), foreign nongovernmental organizations— (1) shall not be ineligible for such assistance solely on the basis of health or medical services, including counseling and referral services, provided by such organizations with non-United States Government funds if such services do not violate the laws of the country in which they are being provided and would not violate United States Federal law if provided in the United States; and (2) shall not be subject to requirements relating to the use of non-United States Government funds for advocacy and lobbying activities other than those that apply to United States nongovernmental organizations receiving assistance under part I of such Act.
+
+# Worth mention: summaries with "bill" models
+
+We can find summarization models with keyword "bill", let's see how they perform.
+
+## 1. [google/pegasus-billsum](https://huggingface.co/google/pegasus-billsum)
+
+Generated summary:
+
+> Global Health, Empowerment and Rights Act - Amends the Foreign Assistance Act of 1961 to provide that foreign nongovernmental organizations, in determining their eligibility for assistance under the Act, shall not be ineligible solely on the basis of health or medical services (including counseling and referral services) provided with non-U.S. Government funds if such services do not violate the laws of the country in which they are being provided and would not violate U.S. Federal law if provided in the United States.
+
+## 2. [stevhliu/t5-small-finetuned-billsum-ca_test](https://huggingface.co/stevhliu/t5-small-finetuned-billsum-ca_test)
+
+Generated summary:
+
+> nThis Act may be cited as the Global Health, Empowerment and Rights Act. Foreign nongovernmental organizations (1) shall not be ineligible for such assistance solely on the basis of health or medical services, including counseling and referral services, provided by such organizations with non-United States Government funds if such services do not violate the laws of the country in which they are being provided and would not violate United States Federal law if provided in the United States.
+
+# Closing notes
+
+The quality of the model generated summary vary so say the least and the results will be even more different when bill text will be very short (few sentences) or very long > 5000 ch.
