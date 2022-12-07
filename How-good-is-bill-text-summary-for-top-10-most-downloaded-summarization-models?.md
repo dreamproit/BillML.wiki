@@ -26,7 +26,7 @@ The main content of [xsum](https://huggingface.co/datasets/xsum) also news artic
 
 It could be the reason why models above generating "average" result when working with legal documents such bills.
 
-### What can be done?
+## What can be done?
 
 We could train and fine tune our own model that will be using legal documents as train dataset. Something like this already done by [stevhliu/t5-small-finetuned-billsum-ca_test](https://huggingface.co/stevhliu/t5-small-finetuned-billsum-ca_test) model. This model trained on [billsum](https://huggingface.co/datasets/billsum) dataset which based on bills text. As a result this model provides slightly better result.
 
