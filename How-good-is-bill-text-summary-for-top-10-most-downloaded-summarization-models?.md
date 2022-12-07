@@ -34,7 +34,7 @@ We could make our [bill_summary_us](https://huggingface.co/datasets/dreamproit/b
 
 Legislators could change the way they are writing legal documents to make it "news article" alike so most popular summarization models would create higher quality summaries.(Highly unlikely)
 
-### Closing thoughts
+## Closing thoughts
 
 Making bills summaries with quality on pair with human written ones is a very thought challenge that will require a lot of time and effort to figure out. Current publicly available summarization models producing "avarage" results at best no where near a human written ones when it comes to summarization of the legal documents.
 
