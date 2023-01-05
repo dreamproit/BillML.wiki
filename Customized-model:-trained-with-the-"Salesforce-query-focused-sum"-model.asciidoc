@@ -2,12 +2,16 @@
 
 # Introduction
 
-This write up is made is scope of [Try training a model on the dataset](https://github.com/dreamproit/BillML/issues/4) this issue. The goal is to train [salesforce/query-focused-sum](https://github.com/salesforce/query-focused-sum) model with data from [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) dataset and after training make summarization for all bills text from [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) dataset to compare human written summaries and model ones.
+This write up is made in scope of work to train a customized model for small bills from the U.S. Congress(<10 sections). See [Try training a model on the dataset](https://github.com/dreamproit/BillML/issues/4). 
 
-# Summary aka TL;DR
-The results of training a summarization model with bill data very promising! When we compare our custom trained model results with results of [top 10 hugging face summarization models](https://github.com/dreamproit/BillML/wiki/How-good-is-bill-text-summary-for-top-10-most-downloaded-summarization-models%3F) it is very clear that custom model more accurate than models trained on news articles etc. The trained model shows same results in term of quality for bill text inside and outside of the original dataset.
+We started with a general open-source summary-training pipeline developed by Salesforce, [salesforce/query-focused-sum](https://github.com/salesforce/query-focused-sum). We trained this model with data from the [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) dataset. After training, we produced summaries for all of the bills from the original dataset to compare human written summaries and model ones.
+
+# Summary
+The results of training a summarization model with bill data very promising. When we compare our custom trained model results with results of [top 10 hugging face summarization models](https://github.com/dreamproit/BillML/wiki/How-good-is-bill-text-summary-for-top-10-most-downloaded-summarization-models%3F), the custom model is more accurate than the output from those generic models, which were trained on news articles etc. The custom-trained model shows reasonable quality results for both 'training' data (in the original training set) and 'testing' data, which was outside of the original dataset.
 
 Here is the [link](https://drive.google.com/file/d/1XNhPWbRiiBa6hPD3nFv0a1OgeaqGBAY8/view?usp=sharing) to `bill_summary_us` dataset with added `model_summary` field that contains trained model's summary of the original bill text.
+
+TODO: Sample results and analysis
 
 # Training process setup
 Training process is somewhat custom and depends on your PC specs(especially GPU) this is why there is no changes in our repository codebase.Here is training process steps in general:
