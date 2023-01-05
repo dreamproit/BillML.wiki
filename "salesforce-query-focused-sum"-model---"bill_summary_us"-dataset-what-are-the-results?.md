@@ -5,10 +5,13 @@ This write up is made is scope of [Try training a model on the dataset](https://
 # Summary aka TL;DR
 The results of training a summarization model with bill data very promising! When we compare our custom trained model results with results of [top 10 hugging face summarization models](https://github.com/dreamproit/BillML/wiki/How-good-is-bill-text-summary-for-top-10-most-downloaded-summarization-models%3F) it is very clear that custom model more accurate than models trained on news articles etc. The trained model shows same results in term of quality for bill text inside and outside of the original dataset.
 
+Here is the [link](https://drive.google.com/file/d/1XNhPWbRiiBa6hPD3nFv0a1OgeaqGBAY8/view?usp=sharing) to `bill_summary_us` dataset with added `model_summary` field that contains trained model's summary of the original bill text.
+
 # Training process setup
 Training process is somewhat custom and depends on your PC specs(especially GPU) this is why there is no changes in our repository codebase.Here is training process steps in general:
 - [salesforce/query-focused-sum](https://github.com/salesforce/query-focused-sum) repo was cloned and conda environment installed. (This step is very system dependent and results may vary, make sure you have Nvidia GPU for fast results.)
 - [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) dataset was adjusted by adding 2 new fields `{"source": <full source document>, "query": <optional query>, "target": <summary>}` which just a copies from dataset fields `text` and `summary`
+- The adjusted [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) dataset with `9830` json lines was split in 3 parts `train 80%` : `validation 10%` : `test 10%`
 
 # Training parameters
 Here is parameters used in model training:
