@@ -1,3 +1,5 @@
+:toc:
+
 # Introduction
 
 This write up is made is scope of [Try training a model on the dataset](https://github.com/dreamproit/BillML/issues/4) this issue. The goal is to train [salesforce/query-focused-sum](https://github.com/salesforce/query-focused-sum) model with data from [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) dataset and after training make summarization for all bills text from [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) dataset to compare human written summaries and model ones.
