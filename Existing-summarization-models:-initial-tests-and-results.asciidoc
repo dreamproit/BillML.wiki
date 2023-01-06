@@ -1,22 +1,21 @@
 :toc:
 
-# Introduction
+## Introduction
 
-The question that I want to investigate today:
+We are investigating how generic pre-trained summarization models perform in summarizing text of small (< 10 section) U.S. Congressional bills. We test the 10 most downloaded summarization models from HuggingFace on the [bill summary dataset](https://huggingface.co/datasets/dreamproit/bill_summary_us) and compare generated summaries with the expert drafted summaries for sample bills. We find that pre-trained models perform poorly, producing summaries that are at best uninformative, and at worst factually incorrect.
 
-How good is bill text summary for top 10 most downloaded summarization models?
+A central challenge with bill summarization is the bill text itself. There are articles discussing analysis of legal documents and [why it is often hard to understand them](https://scitechdaily.com/objection-no-one-can-understand-what-youre-saying-why-legal-documents-are-often-so-impenetrable/#:~:text=%E2%80%9CUsing%20center%2Dembedded%20clauses%20is,the%20transmission%20of%20the%20meaning.%E2%80%9D) As an example, legal texts often use complex phrasing, including the linguistic phenomenon of ['center embedding'](https://en.wikipedia.org/wiki/Center_embedding). As a result, even for non-experts it is very hard to understand and make summary for typical legal document.
 
-# Summary aka TL;DR
+### Findings: Generic Models Perform Poorly on Bill Text
 
-The quality of the model generated summary vary...so say the least and the results will be even more different when bill text will be very short (few sentences) or very long > 5000 ch.
-The next steps would be find the model that works the best with [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) dataset and possibly fine tune it to get better results.
+The quality of the generic model-generated summaries vary: the generated summaries are generally poor and in some cases make factual errors in describing the content of the legislative text. Generic models may do even more poorly with shorter (a few sentences) or longer (> 5000 character) texts.
 
-# Summary with additional thoughts
+We propose to build a custom model by training from scratch, or to find a model that works reasonably well with the target dataset  [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) and fine tune it to get better results.
 
-The main difficulty with bill summarization is the bill text itself. There is articles discussing the issue legal documents and [why it is so hard to understand them?](https://scitechdaily.com/objection-no-one-can-understand-what-youre-saying-why-legal-documents-are-often-so-impenetrable/#:~:text=%E2%80%9CUsing%20center%2Dembedded%20clauses%20is,the%20transmission%20of%20the%20meaning.%E2%80%9D) This information leads us to the term of the [Center embedding](https://en.wikipedia.org/wiki/Center_embedding) that commonly used in legal documents. As a result even for humans it is very hard to understand and make summary for typical legal document. Let's get back to the models and datasets that they are trained with. Here is few examples:
+## Examples of Generic Models
 
 ## 1. [facebook/bart-large-cnn](https://huggingface.co/facebook/bart-large-cnn)
-This model trained with [cnn_dailymail](https://huggingface.co/datasets/cnn_dailymail) dataset.
+This model was trained with the [cnn_dailymail](https://huggingface.co/datasets/cnn_dailymail) dataset.
 > The CNN / DailyMail Dataset is an English-language dataset containing just over 300k unique news articles as written by journalists at CNN and the Daily Mail. The current version supports both extractive and abstractive summarization, though the original version was created for machine reading and comprehension and abstractive question answering.
 
 The main content of this dataset is the news articles and their "language" pretty far from center embedded "language" of the legal documents.
