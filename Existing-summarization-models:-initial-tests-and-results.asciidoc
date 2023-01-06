@@ -2,32 +2,32 @@
 
 ## Introduction
 
-We are investigating how generic pre-trained summarization models perform in summarizing text of small (< 10 section) U.S. Congressional bills. We test the 10 most downloaded summarization models from HuggingFace on the [bill summary dataset](https://huggingface.co/datasets/dreamproit/bill_summary_us) and compare generated summaries with the expert drafted summaries for sample bills. We find that pre-trained models perform poorly, producing summaries that are at best uninformative, and at worst factually incorrect.
+We are investigating how generic pre-trained summarization models perform in summarizing text of small (< 10 section) U.S. Congressional bills. We test the 10 most downloaded summarization models from HuggingFace on the https://huggingface.co/datasets/dreamproit/bill_summary_us[bill summary dataset] and compare generated summaries with the expert drafted summaries for sample bills. We find that pre-trained models perform poorly, producing summaries that are at best uninformative, and at worst factually incorrect.
 
-A central challenge with bill summarization is the bill text itself. There are articles discussing analysis of legal documents and [why it is often hard to understand them](https://scitechdaily.com/objection-no-one-can-understand-what-youre-saying-why-legal-documents-are-often-so-impenetrable/#:~:text=%E2%80%9CUsing%20center%2Dembedded%20clauses%20is,the%20transmission%20of%20the%20meaning.%E2%80%9D) As an example, legal texts often use complex phrasing, including the linguistic phenomenon of ['center embedding'](https://en.wikipedia.org/wiki/Center_embedding). As a result, even for non-experts it is very hard to understand and make summary for typical legal document.
+A central challenge with bill summarization is the bill text itself. There are articles discussing analysis of legal documents and https://scitechdaily.com/objection-no-one-can-understand-what-youre-saying-why-legal-documents-are-often-so-impenetrable/#:~:text=%E2%80%9CUsing%20center%2Dembedded%20clauses%20is,the%20transmission%20of%20the%20meaning.%E2%80%9D[why it is often hard to understand them] As an example, legal texts often use complex phrasing, including the linguistic phenomenon of https://en.wikipedia.org/wiki/Center_embedding['center embedding']. As a result, even for non-experts it is very hard to understand and make summary for typical legal document.
 
 ### Findings: Generic Models Perform Poorly on Bill Text
 
 The quality of the generic model-generated summaries vary: the generated summaries are generally poor and in some cases make factual errors in describing the content of the legislative text. Generic models may do even more poorly with shorter (a few sentences) or longer (> 5000 character) texts.
 
-We propose to build a custom model by training from scratch, or to find a model that works reasonably well with the target dataset  [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) and fine tune it to get better results.
+We propose to build a custom model by training from scratch, or to find a model that works reasonably well with the target dataset  https://huggingface.co/datasets/dreamproit/bill_summary_us[dreamproit/bill_summary_us] and fine tune it to get better results.
 
 ## Examples of Generic Models
 
 ### 1. News articles summarization (CNN Daily Mail)
 
-The [facebook/bart-large-cnn](https://huggingface.co/facebook/bart-large-cnn) model was trained with the [cnn_dailymail](https://huggingface.co/datasets/cnn_dailymail) dataset.
+The https://huggingface.co/facebook/bart-large-cnn[facebook/bart-large-cnn] model was trained with the https://huggingface.co/datasets/cnn_dailymail[cnn_dailymail] dataset.
 > The CNN / DailyMail Dataset is an English-language dataset containing just over 300k unique news articles as written by journalists at CNN and the Daily Mail. The current version supports both extractive and abstractive summarization, though the original version was created for machine reading and comprehension and abstractive question answering.
 
 The main content of this dataset is the news articles and their "language" pretty far from center embedded "language" of the legal documents.
 
 ### 2. News article summarization (XSUM and CNN Daily Mail)
-The [sshleifer/distilbart-xsum-12-3](https://huggingface.co/sshleifer/distilbart-xsum-12-3) model was trained with [xsum](https://huggingface.co/datasets/xsum) and [cnn_dailymail](https://huggingface.co/datasets/cnn_dailymail) datasets.
-The main content of [xsum](https://huggingface.co/datasets/xsum) also news articles and there is significant difference with the way how legal documents written. This is likely why models these models generating "average" result when working with legal documents such bills.
+The https://huggingface.co/sshleifer/distilbart-xsum-12-3[sshleifer/distilbart-xsum-12-3] model was trained with https://huggingface.co/datasets/xsum[xsum] and https://huggingface.co/datasets/cnn_dailymail[cnn_dailymail] datasets.
+The main content of https://huggingface.co/datasets/xsum[xsum] also news articles and there is significant difference with the way how legal documents written. This is likely why models these models generating "average" result when working with legal documents such bills.
 
 ## Results: Baseline and ten models tested with a sample bill text
 
-To find out the answer to our question let's use random bill from [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) dataset.
+To find out the answer to our question let's use random bill from https://huggingface.co/datasets/dreamproit/bill_summary_us[dreamproit/bill_summary_us] dataset.
 
 Test bill `117_s142_is`
 
@@ -49,61 +49,61 @@ And make summaries for this bill text with top 10 most downloaded summarization 
 
 ### Ten Generic Summarization Models
 
-#### 1. [BART Large CNN (Facebook)](https://huggingface.co/facebook/bart-large-cnn)
+#### 1. https://huggingface.co/facebook/bart-large-cnn[BART Large CNN (Facebook)]
 
 Generated summary:
 
 > This Act may be cited as the Global Health, Empowerment and Rights Act. It applies to foreign nongovernmental organizations under part I of the Foreign Assistance Act of 1961 ( 22 U.S.C. 2151 et seq.) It does not apply to non-United States Government funds used for advocacy and lobbying activities.
 
-#### 2. [Distilbart (sshleifer)](https://huggingface.co/sshleifer/distilbart-xsum-12-3)
+#### 2. https://huggingface.co/sshleifer/distilbart-xsum-12-3[Distilbart (sshleifer)]
 
 Generated summary:
 
 > The US Congress has passed a bill to allow foreign nongovernmental organizations to receive assistance under part I of the Foreign Assistance Act of 1961.
 
-#### 3. [Distilbart-cnn-12-6 (sshleifer)](https://huggingface.co/sshleifer/distilbart-cnn-12-6)
+#### 3. https://huggingface.co/sshleifer/distilbart-cnn-12-6[Distilbart-cnn-12-6 (sshleifer)]
 
 Generated summary:
 
 > The Act may be cited as the Global Health, Empowerment and Rights Act . It applies to foreign nongovernmental organizations receiving assistance under part I of the Foreign Assistance Act of 1961 . The Act does not apply to the use of non-United States Government funds for advocacy and lobbying activities .
 
-#### 4. [Bart Large CNN (philschmid)](https://huggingface.co/philschmid/bart-large-cnn-samsum)
+#### 4. https://huggingface.co/philschmid/bart-large-cnn-samsum[Bart Large CNN (philschmid)]
 
 Generated summary:
 
 > This Act may be cited as the Global Health, Empowerment and Rights Act. It provides assistance for foreign nongovernmental organizations under part I of the Foreign Assistance Act of 1961 (22 U.S.C. 2151 et. seq.) They are not ineligible for such assistance solely on the basis of health or medical services provided by them with non-United States Government funds.
 
-#### 5. [Pegasus XSum (Google)](https://huggingface.co/google/pegasus-xsum)
+#### 5. https://huggingface.co/google/pegasus-xsum[Pegasus XSum (Google)]
 
 Generated summary:
 
 > Title: Global Health, Empowerment and Rights Act
 
-#### 6. [MT5 Multilingual XLSum (csebuetnlp)](https://huggingface.co/csebuetnlp/mT5_multilingual_XLSum)
+#### 6. https://huggingface.co/csebuetnlp/mT5_multilingual_XLSum[MT5 Multilingual XLSum (csebuetnlp)]
 
 Generated summary:
 
 > The Foreign Assistance Act has been published by the US Department of Justice. Here is a summary of the rules and regulations surrounding the Act.
 
-#### 7. [Long T5 Book Summary (pszemraj)](https://huggingface.co/pszemraj/long-t5-tglobal-base-16384-book-summary)
+#### 7. https://huggingface.co/pszemraj/long-t5-tglobal-base-16384-book-summary[Long T5 Book Summary (pszemraj)]
 
 Generated summary:
 
 > This Act amends the Foreign Aid Act of 1961 to provide for the use of funds from foreign governments to provide assistance to "united states government" nongovernmental organizations in determining whether or not they are eligible for assistance.
 
-#### 8. [Pegasus CNN Daily Mail (Google)](https://huggingface.co/google/pegasus-cnn_dailymail)
+#### 8. https://huggingface.co/google/pegasus-cnn_dailymail[Pegasus CNN Daily Mail (Google)]
 
 Generated summary:
 
 > This Act may be cited as the Global Health, Empowerment and Rights Act.<n>Foreign nongovernmental organizations (non-U.S. NGOs) may receive assistance under part I of the Foreign Assistance Act of 1961 ( 22 U.S.C. 2151 et seq.)
 
-#### 9. [Meeting Summaries (knkarthick)](https://huggingface.co/knkarthick/MEETING_SUMMARY)
+#### 9. https://huggingface.co/knkarthick/MEETING_SUMMARY[Meeting Summaries (knkarthick)]
 
 Generated summary:
 
 > The Global Health, Empowerment and Rights Act provides that foreign nongovernmental organizations eligible for assistance under part I of the Foreign Assistance Act of 1961 (22 U.S.C. 2151 et seq.) shall not be excluded from such assistance solely on the basis of health or medical
 
-#### 10. [Pegasus Large (Google)](https://huggingface.co/google/pegasus-large)
+#### 10. https://huggingface.co/google/pegasus-large[Pegasus Large (Google)]
 
 Generated summary:
 
@@ -113,26 +113,22 @@ Generated summary:
 
 There are a few models on HuggingFace with the keyword "bill"; we tested those as well, and their results were not much more promising.
 
-#### 1. [Pegasus Billsum (Google)](https://huggingface.co/google/pegasus-billsum)
+#### 1. https://huggingface.co/google/pegasus-billsum[Pegasus Billsum (Google)]
 
 Generated summary:
 
 > Global Health, Empowerment and Rights Act - Amends the Foreign Assistance Act of 1961 to provide that foreign nongovernmental organizations, in determining their eligibility for assistance under the Act, shall not be ineligible solely on the basis of health or medical services (including counseling and referral services) provided with non-U.S. Government funds if such services do not violate the laws of the country in which they are being provided and would not violate U.S. Federal law if provided in the United States.
 
-#### 2. [T5 Small Finetuned Billsum CA (stevhliu)](https://huggingface.co/stevhliu/t5-small-finetuned-billsum-ca_test)
+#### 2. https://huggingface.co/stevhliu/t5-small-finetuned-billsum-ca_test[T5 Small Finetuned Billsum CA (stevhliu)]
 
 Generated summary:
 
 > nThis Act may be cited as the Global Health, Empowerment and Rights Act. Foreign nongovernmental organizations (1) shall not be ineligible for such assistance solely on the basis of health or medical services, including counseling and referral services, provided by such organizations with non-United States Government funds if such services do not violate the laws of the country in which they are being provided and would not violate United States Federal law if provided in the United States.
 
-## What can be done?
+## Customized Training
 
-We could train and fine tune our own model that will be using legal documents as train dataset. Something like this already done by [stevhliu/t5-small-finetuned-billsum-ca_test](https://huggingface.co/stevhliu/t5-small-finetuned-billsum-ca_test) model. This model trained on [billsum](https://huggingface.co/datasets/billsum) dataset which based on bills text. As a result this model provides slightly better result.
+We could train and fine tune our own model that will be using legal documents as train dataset. Something like this already done by https://huggingface.co/stevhliu/t5-small-finetuned-billsum-ca_test[stevhliu/t5-small-finetuned-billsum-ca_test] model. This model was trained on the https://huggingface.co/datasets/billsum[billsum] dataset, which is based on the text of bills. As a result this model provides a slightly better result. In order to improve on this, we will need to start with a model that better matches the structure and content of bills.
 
-We could make our [bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) better by filtering out and removing common "legal" words in order to make it more "human friendly". The ways of how to do it currently unknown.
+## Conclusion: Both generic and customized bill summarization models currently produce poor results
 
-Legislators could change the way they are writing legal documents to make it "news article" alike so most popular summarization models would create higher quality summaries.(Highly unlikely)
-
-## Closing thoughts
-
-Making bills summaries with quality on pair with human written ones is a very thought challenge that will require a lot of time and effort to figure out. Current publicly available summarization models producing "avarage" results at best no where near a human written ones when it comes to summarization of the legal documents.
+Making bills summaries with quality on par with summaries drafted by experts is highly challenging. Current publicly available summarization models produce mediocre results, at best. To improve on these, we will need to start with more appropriate models and train on our specific dataset. We may need to make adjustments, or divide the data in strategic ways to handle the relatively small number of examples (tens of thousands, not millions or billions) that are available for training.
