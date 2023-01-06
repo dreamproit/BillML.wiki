@@ -47,7 +47,7 @@ Test bill `117_s142_is`
 
 And make summaries for this bill text with top 10 most downloaded summarization models.
 
-### Results: Ten Generic Summarization Models
+### Ten Generic Summarization Models
 
 #### 1. [BART Large CNN (Facebook)](https://huggingface.co/facebook/bart-large-cnn)
 
@@ -61,49 +61,49 @@ Generated summary:
 
 > The US Congress has passed a bill to allow foreign nongovernmental organizations to receive assistance under part I of the Foreign Assistance Act of 1961.
 
-## 3. [Distilbart-cnn-12-6 (sshleifer)](https://huggingface.co/sshleifer/distilbart-cnn-12-6)
+#### 3. [Distilbart-cnn-12-6 (sshleifer)](https://huggingface.co/sshleifer/distilbart-cnn-12-6)
 
 Generated summary:
 
 > The Act may be cited as the Global Health, Empowerment and Rights Act . It applies to foreign nongovernmental organizations receiving assistance under part I of the Foreign Assistance Act of 1961 . The Act does not apply to the use of non-United States Government funds for advocacy and lobbying activities .
 
-## 4. [Bart Large CNN (philschmid)](https://huggingface.co/philschmid/bart-large-cnn-samsum)
+#### 4. [Bart Large CNN (philschmid)](https://huggingface.co/philschmid/bart-large-cnn-samsum)
 
 Generated summary:
 
 > This Act may be cited as the Global Health, Empowerment and Rights Act. It provides assistance for foreign nongovernmental organizations under part I of the Foreign Assistance Act of 1961 (22 U.S.C. 2151 et. seq.) They are not ineligible for such assistance solely on the basis of health or medical services provided by them with non-United States Government funds.
 
-## 5. [Pegasus XSum (Google)](https://huggingface.co/google/pegasus-xsum)
+#### 5. [Pegasus XSum (Google)](https://huggingface.co/google/pegasus-xsum)
 
 Generated summary:
 
 > Title: Global Health, Empowerment and Rights Act
 
-## 6. [MT5 Multilingual XLSum (csebuetnlp)](https://huggingface.co/csebuetnlp/mT5_multilingual_XLSum)
+#### 6. [MT5 Multilingual XLSum (csebuetnlp)](https://huggingface.co/csebuetnlp/mT5_multilingual_XLSum)
 
 Generated summary:
 
 > The Foreign Assistance Act has been published by the US Department of Justice. Here is a summary of the rules and regulations surrounding the Act.
 
-## 7. [Long T5 Book Summary (pszemraj)](https://huggingface.co/pszemraj/long-t5-tglobal-base-16384-book-summary)
+#### 7. [Long T5 Book Summary (pszemraj)](https://huggingface.co/pszemraj/long-t5-tglobal-base-16384-book-summary)
 
 Generated summary:
 
 > This Act amends the Foreign Aid Act of 1961 to provide for the use of funds from foreign governments to provide assistance to "united states government" nongovernmental organizations in determining whether or not they are eligible for assistance.
 
-## 8. [Pegasus CNN Daily Mail (Google)](https://huggingface.co/google/pegasus-cnn_dailymail)
+#### 8. [Pegasus CNN Daily Mail (Google)](https://huggingface.co/google/pegasus-cnn_dailymail)
 
 Generated summary:
 
 > This Act may be cited as the Global Health, Empowerment and Rights Act.<n>Foreign nongovernmental organizations (non-U.S. NGOs) may receive assistance under part I of the Foreign Assistance Act of 1961 ( 22 U.S.C. 2151 et seq.)
 
-## 9. [Meeting Summaries (knkarthick)](https://huggingface.co/knkarthick/MEETING_SUMMARY)
+#### 9. [Meeting Summaries (knkarthick)](https://huggingface.co/knkarthick/MEETING_SUMMARY)
 
 Generated summary:
 
 > The Global Health, Empowerment and Rights Act provides that foreign nongovernmental organizations eligible for assistance under part I of the Foreign Assistance Act of 1961 (22 U.S.C. 2151 et seq.) shall not be excluded from such assistance solely on the basis of health or medical
 
-## 10. [Pegasus Large (Google)](https://huggingface.co/google/pegasus-large)
+#### 10. [Pegasus Large (Google)](https://huggingface.co/google/pegasus-large)
 
 Generated summary:
 
@@ -113,13 +113,13 @@ Generated summary:
 
 There are a few models on HuggingFace with the keyword "bill"; we tested those as well, and their results were not much more promising.
 
-## 1. [Pegasus Billsum (Google)](https://huggingface.co/google/pegasus-billsum)
+#### 1. [Pegasus Billsum (Google)](https://huggingface.co/google/pegasus-billsum)
 
 Generated summary:
 
 > Global Health, Empowerment and Rights Act - Amends the Foreign Assistance Act of 1961 to provide that foreign nongovernmental organizations, in determining their eligibility for assistance under the Act, shall not be ineligible solely on the basis of health or medical services (including counseling and referral services) provided with non-U.S. Government funds if such services do not violate the laws of the country in which they are being provided and would not violate U.S. Federal law if provided in the United States.
 
-## 2. [T5 Small Finetuned Billsum CA (stevhliu)](https://huggingface.co/stevhliu/t5-small-finetuned-billsum-ca_test)
+#### 2. [T5 Small Finetuned Billsum CA (stevhliu)](https://huggingface.co/stevhliu/t5-small-finetuned-billsum-ca_test)
 
 Generated summary:
 
