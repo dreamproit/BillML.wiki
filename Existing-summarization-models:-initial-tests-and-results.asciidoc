@@ -25,7 +25,7 @@ The main content of this dataset is the news articles and their "language" prett
 The [sshleifer/distilbart-xsum-12-3](https://huggingface.co/sshleifer/distilbart-xsum-12-3) model was trained with [xsum](https://huggingface.co/datasets/xsum) and [cnn_dailymail](https://huggingface.co/datasets/cnn_dailymail) datasets.
 The main content of [xsum](https://huggingface.co/datasets/xsum) also news articles and there is significant difference with the way how legal documents written. This is likely why models these models generating "average" result when working with legal documents such bills.
 
-## Results: Ten models tested with a sample bill text
+## Results: Baseline and ten models tested with a sample bill text
 
 To find out the answer to our question let's use random bill from [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) dataset.
 
