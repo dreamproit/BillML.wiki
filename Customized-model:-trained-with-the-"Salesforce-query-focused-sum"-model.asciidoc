@@ -5,7 +5,7 @@
 We developed a custom model for small bills from the U.S. Congress (<10 sections) using an open-source https://github.com/salesforce/query-focused-sum[summary-training pipeline] developed by Salesforce. We trained this model with data from the https://huggingface.co/datasets/dreamproit/bill_summary_us[dreamproit/bill_summary_us] dataset. After training, we produced summaries for all of the bills from the original dataset to compare human written summaries and model ones.
 
 ## Summary
-The results are promising: The custom-trained model produces more accurate summaries than the https://github.com/dreamproit/BillML/wiki/How-good-is-bill-text-summary-for-top-10-most-downloaded-summarization-models%3F[top 10 hugging face summarization models]. The custom-trained model shows reasonable results for both 'training' data (in the original training set) and 'testing' data, which was outside of the original dataset.
+The custom-trained model produces somewhat more relevant summaries than the https://github.com/dreamproit/BillML/wiki/How-good-is-bill-text-summary-for-top-10-most-downloaded-summarization-models%3F[top 10 hugging face summarization models], though there is still some ways to go. The custom-trained model shows improved results for both 'training' data (in the original training set) and 'testing' data, which was outside of the original dataset.
 
 The resulting `bill_summary_us` dataset is https://drive.google.com/file/d/1XNhPWbRiiBa6hPD3nFv0a1OgeaqGBAY8/view?usp=sharing[here], including the original bill texts with an added `model_summary` field that contains trained model's summary of the original bill text.
 
