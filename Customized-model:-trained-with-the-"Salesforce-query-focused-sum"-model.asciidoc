@@ -1,25 +1,23 @@
 :toc:
 
-# Introduction
+## Introduction
 
-This write up is made in scope of work to train a customized model for small bills from the U.S. Congress(<10 sections). See [Try training a model on the dataset](https://github.com/dreamproit/BillML/issues/4). 
+We developed a custom model for small bills from the U.S. Congress (<10 sections) using an open-source https://github.com/salesforce/query-focused-sum[summary-training pipeline] developed by Salesforce. We trained this model with data from the https://huggingface.co/datasets/dreamproit/bill_summary_us[dreamproit/bill_summary_us] dataset. After training, we produced summaries for all of the bills from the original dataset to compare human written summaries and model ones.
 
-We started with a general open-source summary-training pipeline developed by Salesforce, [salesforce/query-focused-sum](https://github.com/salesforce/query-focused-sum). We trained this model with data from the [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) dataset. After training, we produced summaries for all of the bills from the original dataset to compare human written summaries and model ones.
+## Summary
+The results are promising: The custom-trained model produces more accurate summaries than the https://github.com/dreamproit/BillML/wiki/How-good-is-bill-text-summary-for-top-10-most-downloaded-summarization-models%3F[top 10 hugging face summarization models]. The custom-trained model shows reasonable results for both 'training' data (in the original training set) and 'testing' data, which was outside of the original dataset.
 
-# Summary
-The results of training a summarization model with bill data very promising. When we compare our custom trained model results with results of [top 10 hugging face summarization models](https://github.com/dreamproit/BillML/wiki/How-good-is-bill-text-summary-for-top-10-most-downloaded-summarization-models%3F), the custom model is more accurate than the output from those generic models, which were trained on news articles etc. The custom-trained model shows reasonable quality results for both 'training' data (in the original training set) and 'testing' data, which was outside of the original dataset.
-
-Here is the [link](https://drive.google.com/file/d/1XNhPWbRiiBa6hPD3nFv0a1OgeaqGBAY8/view?usp=sharing) to `bill_summary_us` dataset with added `model_summary` field that contains trained model's summary of the original bill text.
+The resulting `bill_summary_us` dataset is https://drive.google.com/file/d/1XNhPWbRiiBa6hPD3nFv0a1OgeaqGBAY8/view?usp=sharing[here], including the original bill texts with an added `model_summary` field that contains trained model's summary of the original bill text.
 
 TODO: Sample results and analysis
 
-# Training process setup
+## Training process setup
 Training process is somewhat custom and depends on your PC specs(especially GPU) this is why there is no changes in our repository codebase.Here is training process steps in general:
 - [salesforce/query-focused-sum](https://github.com/salesforce/query-focused-sum) repo was cloned and conda environment installed. (This step is very system dependent and results may vary, make sure you have Nvidia GPU for fast results.)
 - [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) dataset was adjusted by adding 2 new fields `{"source": <full source document>, "query": <optional query>, "target": <summary>}` which just a copies from dataset fields `text` and `summary`
 - The adjusted [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) dataset with `9830` json lines was split in 3 parts `train 80%` : `validation 10%` : `test 10%`
 
-# Training parameters
+## Training parameters
 Here is parameters used in model training:
 ```
 python train.py \
@@ -50,7 +48,7 @@ python train.py \
   --seed 1
 ```
 
-# Training output and metrics
+## Training output and metrics
 ```
 ***** train metrics *****
   epoch                    =        4.0
@@ -75,14 +73,14 @@ python train.py \
   eval_steps_per_second   =      0.208
 ```
 
-# Trained model summarization results
+## Trained model summarization results
 
 After the training completed let's make some bill summaries.In this chapter we will make and compare:
 - 3 summaries for bill's text that was in original dataset.
 - 3 summaries for bill's text that was not in original dataset and have human written summary.
 - 3 summaries for bill's text that was not in original dataset and doesn't have a humman written summary yet. (very recent bills)
 
-## Bill summaries from original dataset
+## Bill summaries from the original dataset
 
 ### 1. Bill `117_s142_is`
 
