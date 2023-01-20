@@ -1,16 +1,26 @@
-# Introduction
+:toc:
+
+## Introduction
 
 The aims of this project are to:
 
-* Generate a dataset consisting of U.S. Congressional bills and the summaries prepared by subject matter experts at the Congressional Research Service. Allow the size of bill to be configurable, initially set to 10 sections or fewer.
-* Prepare the dataset to be hosted on HuggingFace, similar to the data set here: https://huggingface.co/datasets/billsum)
-* Test existing summarization models with this dataset to produce auto-generated summaries
-* Train a new model on the dataset to improve results
-* Propose future avenues to improve automated summarization as a starting point for CRS summaries
+* Generate a dataset consisting of a) U.S. Congressional bills and b) the summaries prepared by subject matter experts at the Congressional Research Service. The dataset will be configurable to include only bills of a certain size, measured by number of sections. The initial dataset consists of bills that are 10 sections or fewer in length.
+* Prepare the dataset to be hosted on HuggingFace, similar to the data set here: https://huggingface.co/datasets/billsum. The dataset produced with the code from this repository is here: https://huggingface.co/datasets/dreamproit/bill_summary_us
+* Test existing summarization models with this dataset to produce auto-generated summaries. We describe these tests and results in the other wiki pages.
+* Train a custom model on the dataset to improve results. We have used a training framework by Salesforce to do this, and present the initial results also in this wiki.
+* Propose future avenues to improve automated summarization as a starting point for CRS summaries.
 
-# Results
+## Results
 
 
 We created the dataset and posted it on HuggingFace: https://huggingface.co/datasets/dreamproit/bill_summary_us. The code in this repository will allow processing of bills with a configurable size of bills (initially set to <10 sections). We then tested ten existing summarization models against the dataset and found that the results were poor: they were very generic, and often incorrect. In some cases, the summary describes the opposite of the bill's effect. See  https://github.com/dreamproit/BillML/wiki/Existing-summarization-models:-initial-tests-and-results[Existing summarization models: poor initial results]
 
 After speaking with Alex Fabbri (https://github.com/Alex-Fabbri[@Alex-Fabbri]) at SalesForce, we used the Salesforce query-focused model to build a custom model trained on bills < 10 sections. The initial results here show some improvement, but still inaccurate results: https://github.com/dreamproit/BillML/wiki/Customized-model:-trained-with-the-%22Salesforce-query-focused-sum%22-model
+
+## Future Avenues
+
+* Create a pipeline that improves accuracy. One such approach is to *start* with a bill similarity algorithm to identify 'close matches'; then identify the differences between the full text of the current (unsummarized) document and the previous matched documents; summarize the *differences* in the documents; feed those differences into a ML model to *update* the existing summary, or to provide an indicator to a human user of what needs to be changed in the existing summary.
+* Start with more powerful LLMs like ChatGPT and tune those. To train an LLM with the bill datasest -- even limited to 10 sections -- will require chaining multiple queries, using a technique such as https://github.com/hwchase17/langchain[LangChain]. Cost considerations are discussed below.
+* Combine the two approaches above, using both a expert-system pipeline and more powerful LLM models to produce more accurate results.
+
+NOTE: Training with commercial LLM APIs such as the Davinci model may require a budget; at $0.0200 / 1K tokens (1 token = 4 characters), training on a dataset of ~ 10,000 bills of 10 sections each (total ~ 50M tokens) could cost on the order of $1M. Other open source models could be used for training, and the compute costs would need to be taken into consideration.
