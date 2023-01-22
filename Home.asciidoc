@@ -16,7 +16,8 @@ We created the dataset and posted it on HuggingFace: https://huggingface.co/data
 
 After speaking with Alex Fabbri (https://github.com/Alex-Fabbri[@Alex-Fabbri]) at SalesForce, we used the Salesforce query-focused model to build a custom model trained on bills < 10 sections. The initial results here show some improvement, but still inaccurate results: https://github.com/dreamproit/BillML/wiki/Customized-model:-trained-with-the-%22Salesforce-query-focused-sum%22-model
 
-We also tried the out-of-the box summarization for the OpenAI davinci model (using `tl;dr`). The initial results were promising, in that the summaries-- while not comprehensive -- were accurate and well-written. A tuned LLM (large language model) may have potential as a starting-point for CRS summaries.
+We also tried the out-of-the box summarization for the OpenAI davinci model (using `tl;dr`). The initial results were promising, in that the summaries-- while not comprehensive -- were accurate and well-written. A tuned LLM (large language model) may have potential as a starting-point for CRS summaries. See samples:
+* 117s92[https://github.com/dreamproit/BillML/wiki/OpenAI-Davinci-summary-without-tuning]
 
 ## Future Avenues
 
