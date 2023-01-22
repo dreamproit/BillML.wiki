@@ -6,7 +6,9 @@ The aims of this project are to:
 
 * Generate a dataset consisting of a) U.S. Congressional bills and b) the summaries prepared by subject matter experts at the Congressional Research Service. The dataset will be configurable to include only bills of a certain size, measured by number of sections. The initial dataset consists of bills that are 10 sections or fewer in length.
 * Prepare the dataset to be hosted on HuggingFace, a platform for Machine Learning datasets and models. This Congressional summary dataset is similar to the earlier dataset https://huggingface.co/datasets/billsum[here].
-* Test existing summarization models with this new dataset to produce auto-generated summaries. We describe these tests and results in the other wiki pages.
+* Test existing summarization models with this new dataset to produce auto-generated summaries. We describe these tests and results in the other wiki pages. Some of these models can be tested directly from an interface on Huggingface. For example:
+ - https://huggingface.co/spaces/pszemraj/summarize-long-text[Summarize long text, using large book summary model]
+
 * Train a custom model on the dataset to improve results. We have used a training framework by Salesforce to do this, and present the initial results also in this wiki.
 * Propose future avenues to improve automated summarization as a starting point for CRS summaries.
 
