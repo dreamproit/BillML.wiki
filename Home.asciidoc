@@ -12,12 +12,16 @@ The aims of this project are to:
 
 ## Results
 
-We created the dataset and posted it on HuggingFace: https://huggingface.co/datasets/dreamproit/bill_summary_us. The code in this repository will allow processing of bills with a configurable size of bills (initially set to <10 sections). We then tested ten existing summarization models against the dataset and found that the results were poor: they were very generic, and often incorrect. In some cases, the summary describes the opposite of the bill's effect. See  https://github.com/dreamproit/BillML/wiki/Existing-summarization-models:-initial-tests-and-results[Existing summarization models: poor initial results]
+We created the dataset and posted it on HuggingFace https://huggingface.co/datasets/dreamproit/bill_summary_us[here]. The code in this repository will allow processing of bills with a configurable size of bills (initially set to <10 sections). We then tested ten existing summarization models against the dataset and found that the results were poor: they were very generic, and often incorrect. In some cases, the summary describes the opposite of the bill's effect. See  https://github.com/dreamproit/BillML/wiki/Existing-summarization-models:-initial-tests-and-results[Existing summarization models: poor initial results]
 
 After speaking with Alex Fabbri (https://github.com/Alex-Fabbri[@Alex-Fabbri]) at SalesForce, we used the Salesforce query-focused model to build a custom model trained on bills < 10 sections. The initial results here show some improvement, but still inaccurate results: https://github.com/dreamproit/BillML/wiki/Customized-model:-trained-with-the-%22Salesforce-query-focused-sum%22-model
 
 We also tried the out-of-the box summarization for the OpenAI davinci model (using `tl;dr`). The initial results were promising, in that the summaries-- while not comprehensive -- were accurate and well-written. A tuned LLM (large language model) may have potential as a starting-point for CRS summaries. See samples:
-* 117s92[https://github.com/dreamproit/BillML/wiki/OpenAI-Davinci-summary-without-tuning]
+
+* https://github.com/dreamproit/BillML/wiki/OpenAI:-117s92is-without-tuning[117s92]
+* https://github.com/dreamproit/BillML/wiki/OpenAI:-117s222is-without-tuning[117s222]
+* https://github.com/dreamproit/BillML/wiki/OpenAI:-117s414is-without-tuning[117s414]
+
 
 ## Future Avenues
 
