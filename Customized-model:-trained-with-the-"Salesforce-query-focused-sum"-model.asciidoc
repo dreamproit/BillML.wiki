@@ -2,7 +2,7 @@
 
 ## Introduction
 
-We developed a custom model for small bills from the U.S. Congress (<10 sections) using an open-source https://github.com/salesforce/query-focused-sum[summary-training pipeline] developed by Salesforce. We trained this model with data from the https://huggingface.co/datasets/dreamproit/bill_summary_us[dreamproit/bill_summary_us] dataset. e describe the training in more detail in the `Training process setup` below. After training, we produced summaries for all of the bills from the original dataset to compare human written summaries and model ones.
+We developed a custom model for small bills from the U.S. Congress (<10 sections) using an open-source https://github.com/salesforce/query-focused-sum[summary-training pipeline] developed by Salesforce. We trained this model with data from the https://huggingface.co/datasets/dreamproit/bill_summary_us[dreamproit/bill_summary_us] dataset. e describe the training in more detail in the `Training process setup` below. After training, we produced summaries for all of the bills from the original dataset to compare the expert summaries by the Congressional Research Service against the model-generated summaries.
 
 ## Results
 The custom-trained model produces somewhat more relevant summaries than the https://github.com/dreamproit/BillML/wiki/How-good-is-bill-text-summary-for-top-10-most-downloaded-summarization-models%3F[top 10 hugging face summarization models], though there is still some ways to go. The custom-trained model shows improved results for both 'training' data (in the original training set) and 'testing' data, which was outside of the original dataset.
@@ -18,7 +18,7 @@ Below, we show the model results for three different use cases:
 
 ### 1. Bill `117_s142_is`
 
-#### Human summary:
+#### Expert summary:
 
 > Global Health, Empowerment and Rights Act\n\nThis bill establishes that a foreign nongovernmental organization shall not be disqualified from receiving certain U.S. international development assistance solely because the organization provides medical services using non-U.S. government funds if the medical services are legal in both the United States and the country in which they are being provided. Such foreign organizations shall not be subject to requirements relating to their use of non-U.S. funds for advocacy or lobbying activities, other than those that apply to U.S. nongovernmental organizations.\n\nCurrent U.S. policy prohibits various foreign assistance from going to a foreign nongovernmental organization unless it agrees to not perform or actively promote abortions.
 
@@ -32,7 +32,7 @@ Below, we show the model results for three different use cases:
 
 ### 2. Bill `117_hconres79_enr`
 
-#### Human summary:
+#### Expert summary:
 
 > This concurrent resolution directs the Clerk of the House of Representatives to make a correction in the enrollment of H.R. 2471 (Consolidated Appropriations Act, 2022) to amend the title of the bill.
 
@@ -46,7 +46,7 @@ Below, we show the model results for three different use cases:
 
 ### 3. Bill `117_hr1857_ih`
 
-#### Human summary:
+#### Expert summary:
 
 > Protecting Access to Safe and Effective Medicines Act of 2021\n\nThis bill provides statutory authority for the existing Food and Drug Administration (FDA) practice of defining active ingredient more narrowly as active moiety in certain situations, such as when determining whether a new drug is entitled to a market exclusivity period or providing priority review of drugs for treating rare pediatric diseases.\n\nGenerally, the FDA defines active moiety as the core molecule or ion in a drug responsible for the relevant physiological or pharmacological action. By contrast, the FDA defines an active ingredient as a component in a drug that is intended to furnish pharmacological activity or other direct effect. The FDA's existing practice of interpreting active ingredient as active moiety in certain situations, as statutorily authorized by this bill, tends to exclude some drugs from market exclusivity.\n\nThe bill replaces references to active ingredient with active moiety in various statutes authorizing FDA activities.
 
@@ -58,11 +58,11 @@ Below, we show the model results for three different use cases:
 
 `model_summary_len - 259`
 
-## Bill summaries outside original dataset with human summaries
+## Bill summaries outside original dataset with expert summaries by the Congressional Research Service
 
 ### 1. Bill `117_s222_is`
 
-#### Human summary:
+#### Expert summary:
 
 > American Opportunity Accounts Act\n\nThis bill establishes tax-exempt American Opportunity Accounts to provide children at birth with a $1,000 savings account with annual contributions up to $2,000 depending on family income. The accounts are available to children at age 18 for specified purposes, including educational expenses, home ownership, and investment that provides long-term returns.
 
@@ -76,7 +76,7 @@ Below, we show the model results for three different use cases:
 
 ### 2. Bill `117_s414_is`
 
-#### Human summary:
+#### Expert summary:
 
 > Amateur Athletes Protection and Compensation Act of 2021 \n\nThis bill provides standards relating to compensation for the use of the names, images, and likenesses of amateur intercollegiate athletes and protections for these athletes.\n\nSpecifically, compensation for such an athlete may only be provided by unaffiliated third parties. Currently the National Collegiate Athletic Association and colleges generally prohibit student athletes from receiving compensation.\n\nA national amateur athletic association or institution of higher education may not punish an athlete in an amateur intercollegiate athletic event or competition based on the athlete having entered into an agency contract with an amateur athlete representative certified by the Amateur Intercollegiate Athletics Corporation (AIAC) established by this bill. The AIAC shall serve as a clearinghouse for best practices with respect to the rights and protections of amateur intercollegiate athletes who enter into agency and endorsement contracts.\n\nThe bill requires institutions of higher education to provide a certain level of health care coverage for such athletes. Such institutions must make specified legally binding disclosures to each athlete before he or she commits to enroll in or attend the institution.\n\nThe institution must comply with requirements of this bill in order to participate in certain federal student financial aid programs.
 
@@ -90,7 +90,7 @@ Below, we show the model results for three different use cases:
 
 ### 3. Bill `117_s92_is`
 
-#### Human summary:
+#### Expert summary:
 
 > No Taxpayer Funding for Abortion and Abortion Insurance Full Disclosure Act of 2021\n\nThis bill modifies provisions relating to federal funding for, and health insurance coverage of, abortions.\n\nSpecifically, the bill prohibits the use of federal funds for abortions or for health coverage that includes abortions. Such restrictions extend to the use of funds in the budget of the District of Columbia. Additionally, abortions may not be provided in a federal health care facility or by a federal employee.\n\nHistorically, language has been included in annual appropriations bills for the Department of Health and Human Services (HHS) that prohibits the use of federal funds for abortions—such language is commonly referred to as the Hyde Amendment. Similar language is also frequently included in appropriations bills for other federal agencies and the District of Columbia. The bill makes these restrictions permanent and extends the restrictions to all federal funds (rather than specific agencies).\n\nThe bill's restrictions regarding the use of federal funds do not apply in cases of rape, incest, or where a physical disorder, injury, or illness endangers a woman's life unless an abortion is performed. The Hyde Amendment provides the same exceptions.\n\nThe bill also prohibits qualified health plans from including coverage for abortions. Currently, qualified health plans may cover abortion, but the portion of the premium attributable to abortion coverage is not eligible for subsidies.
 
@@ -102,7 +102,7 @@ Below, we show the model results for three different use cases:
 
 `model_summary_len - 432`
 
-## Bill summaries outside original dataset without human summaries
+## Bill summaries outside original dataset without expert summaries
 
 ### 1. Bill `117_hr8610_rh`
 
