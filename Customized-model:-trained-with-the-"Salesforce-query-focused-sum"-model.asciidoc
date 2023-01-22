@@ -2,83 +2,17 @@
 
 ## Introduction
 
-We developed a custom model for small bills from the U.S. Congress (<10 sections) using an open-source https://github.com/salesforce/query-focused-sum[summary-training pipeline] developed by Salesforce. We trained this model with data from the https://huggingface.co/datasets/dreamproit/bill_summary_us[dreamproit/bill_summary_us] dataset. After training, we produced summaries for all of the bills from the original dataset to compare human written summaries and model ones.
+We developed a custom model for small bills from the U.S. Congress (<10 sections) using an open-source https://github.com/salesforce/query-focused-sum[summary-training pipeline] developed by Salesforce. We trained this model with data from the https://huggingface.co/datasets/dreamproit/bill_summary_us[dreamproit/bill_summary_us] dataset. e describe the training in more detail in the `Training process setup` below. After training, we produced summaries for all of the bills from the original dataset to compare human written summaries and model ones.
 
-## Summary
+## Results
 The custom-trained model produces somewhat more relevant summaries than the https://github.com/dreamproit/BillML/wiki/How-good-is-bill-text-summary-for-top-10-most-downloaded-summarization-models%3F[top 10 hugging face summarization models], though there is still some ways to go. The custom-trained model shows improved results for both 'training' data (in the original training set) and 'testing' data, which was outside of the original dataset.
 
-The resulting `bill_summary_us` dataset is https://drive.google.com/file/d/1XNhPWbRiiBa6hPD3nFv0a1OgeaqGBAY8/view?usp=sharing[here], including the original bill texts with an added `model_summary` field that contains trained model's summary of the original bill text.
+The resulting `bill_summary_us` dataset is on Google Drive https://drive.google.com/file/d/1XNhPWbRiiBa6hPD3nFv0a1OgeaqGBAY8/view?usp=sharing[here], including the original bill texts with an added `model_summary` field that contains the trained model's summary of the original bill text.
 
-TODO: Sample results and analysis
-
-## Training process setup
-Training process is somewhat custom and depends on your PC specs(especially GPU) this is why there is no changes in our repository codebase.Here is training process steps in general:
-- [salesforce/query-focused-sum](https://github.com/salesforce/query-focused-sum) repo was cloned and conda environment installed. (This step is very system dependent and results may vary, make sure you have Nvidia GPU for fast results.)
-- [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) dataset was adjusted by adding 2 new fields `{"source": <full source document>, "query": <optional query>, "target": <summary>}` which just a copies from dataset fields `text` and `summary`
-- The adjusted [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) dataset with `9830` json lines was split in 3 parts `train 80%` : `validation 10%` : `test 10%`
-
-## Training parameters
-Here is parameters used in model training:
-```
-python train.py \
-  --do_train \
-  --train_file PATH_TO_TRAIN_FILE \
-  --do_eval \
-  --validation_file PATH_TO_VALIDATION_FILE \
-  --model_name_or_path facebook/bart-large \
-  --multiencoder_type bart \
-  --multiencoder_max_num_chunks 2 \
-  --multiencoder_stride \
-  --max_source_len 512 \
-  --learning_rate 0.000005 \
-  --save_strategy epoch \
-  --num_train_epochs 4 \
-  --gradient_checkpointing \
-  --output_dir PATH_TO_SAVE_MODEL \
-  --per_device_train_batch_size 4 \
-  --generation_max_len 256 \
-  --val_max_target_length 256 \
-  --evaluation_strategy epoch \
-  --per_device_eval_batch_size 4 \
-  --metric_for_best_model eval_mean_rouge \
-  --compute_rouge_for_train \
-  --predict_with_generate \
-  --logging_strategy epoch \
-  --load_best_model_at_end \
-  --seed 1
-```
-
-## Training output and metrics
-```
-***** train metrics *****
-  epoch                    =        4.0
-  train_loss               =     0.8864
-  train_runtime            = 4:05:32.03
-  train_samples            =       7864
-  train_samples_per_second =      2.135
-  train_steps_per_second   =      0.534
-#
-***** eval metrics *****
-  epoch                   =        4.0
-  eval_gen_len            =     86.942
-  eval_loss               =     1.2866
-  eval_mean_rouge         =    49.3183
-  eval_rouge1             =    56.4638
-  eval_rouge2             =    39.0705
-  eval_rougeL             =    46.8429
-  eval_rougeLsum          =    52.4207
-  eval_runtime            = 0:19:43.11
-  eval_samples            =        983
-  eval_samples_per_second =      0.831
-  eval_steps_per_second   =      0.208
-```
-
-## Trained model summarization results
-
-After the training completed let's make some bill summaries.In this chapter we will make and compare:
-- 3 summaries for bill's text that was in original dataset.
-- 3 summaries for bill's text that was not in original dataset and have human written summary.
-- 3 summaries for bill's text that was not in original dataset and doesn't have a humman written summary yet. (very recent bills)
+Below, we show the model results for three different use cases:
+- 3 summaries for bills that are in the training dataset.
+- 3 summaries for bills that are outside the training set and have an expert summary by the Congressional Research Service.
+- 3 summaries for bill's text are outside the training set and do not have an expert summary by the Congressional Research Service yet. These are very recent bills.
 
 ## Bill summaries from the original dataset
 
@@ -193,3 +127,67 @@ After the training completed let's make some bill summaries.In this chapter we w
 > Expanding the Voluntary Opportunities for Translations in Elections Act or the Expanding the VOTE Act\n\nThis bill requires states and political subdivisions to provide voting materials in specified minority languages.\n\nSpecifically, the bill requires the Election Assistance Commission (EAC) to provide grants to states or political subdivision that are (1) below the threshold requirement under subclause (II) of Section 203 of the Voting Rights Act of 1965 by not more than 1,000, or (2) below that threshold by demonstrating a demonstrated ability to provide such materials in a specified minority language by 0.5%.\n\nThe EAC must also provide written translations of all voting materials, with the consent of any applicable tribal government, to ensure that the translations are complete, accurate, and uniform.
 
 `model_summary_len - 813`
+
+
+## Training process setup
+Training process is somewhat custom and depends on your PC specs(especially GPU) this is why there is no changes in our repository codebase.Here is training process steps in general:
+- [salesforce/query-focused-sum](https://github.com/salesforce/query-focused-sum) repo was cloned and conda environment installed. (This step is very system dependent and results may vary, make sure you have Nvidia GPU for fast results.)
+- [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) dataset was adjusted by adding 2 new fields `{"source": <full source document>, "query": <optional query>, "target": <summary>}` which just a copies from dataset fields `text` and `summary`
+- The adjusted [dreamproit/bill_summary_us](https://huggingface.co/datasets/dreamproit/bill_summary_us) dataset with `9830` json lines was split in 3 parts `train 80%` : `validation 10%` : `test 10%`
+
+## Training parameters
+Here is parameters used in model training:
+```
+python train.py \
+  --do_train \
+  --train_file PATH_TO_TRAIN_FILE \
+  --do_eval \
+  --validation_file PATH_TO_VALIDATION_FILE \
+  --model_name_or_path facebook/bart-large \
+  --multiencoder_type bart \
+  --multiencoder_max_num_chunks 2 \
+  --multiencoder_stride \
+  --max_source_len 512 \
+  --learning_rate 0.000005 \
+  --save_strategy epoch \
+  --num_train_epochs 4 \
+  --gradient_checkpointing \
+  --output_dir PATH_TO_SAVE_MODEL \
+  --per_device_train_batch_size 4 \
+  --generation_max_len 256 \
+  --val_max_target_length 256 \
+  --evaluation_strategy epoch \
+  --per_device_eval_batch_size 4 \
+  --metric_for_best_model eval_mean_rouge \
+  --compute_rouge_for_train \
+  --predict_with_generate \
+  --logging_strategy epoch \
+  --load_best_model_at_end \
+  --seed 1
+```
+
+## Training output and metrics
+```
+***** train metrics *****
+  epoch                    =        4.0
+  train_loss               =     0.8864
+  train_runtime            = 4:05:32.03
+  train_samples            =       7864
+  train_samples_per_second =      2.135
+  train_steps_per_second   =      0.534
+#
+***** eval metrics *****
+  epoch                   =        4.0
+  eval_gen_len            =     86.942
+  eval_loss               =     1.2866
+  eval_mean_rouge         =    49.3183
+  eval_rouge1             =    56.4638
+  eval_rouge2             =    39.0705
+  eval_rougeL             =    46.8429
+  eval_rougeLsum          =    52.4207
+  eval_runtime            = 0:19:43.11
+  eval_samples            =        983
+  eval_samples_per_second =      0.831
+  eval_steps_per_second   =      0.208
+```
+
