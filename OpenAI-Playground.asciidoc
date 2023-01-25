@@ -1,0 +1,168 @@
+:toc:
+
+Another approach using OpenAI GPT is to include the text of a bill in the 'playground', along with an instruction to summarize it. Below is an example from 118HR7, the 'No Taxpayer Funding for Abortion and Abortion Insurance Full Disclosure Act of 2023'. Below is the CRS summary for the IH version of this bill.
+
+## CRS Summary
+
+>No Taxpayer Funding for Abortion and Abortion Insurance Full Disclosure Act of 2023
+
+>This bill modifies provisions relating to federal funding for, and health insurance coverage of, abortions.
+
+>Specifically, the bill prohibits the use of federal funds for abortions or for health coverage that includes abortions. Such restrictions extend to the use of funds in the budget of the District of Columbia. Additionally, abortions may not be provided in a federal health care facility or by a federal employee.
+
+>Historically, language has been included in annual appropriations bills for the Department of Health and Human Services (HHS) that prohibits the use of federal funds for abortions—such language is commonly referred to as the Hyde Amendment. Similar language is also frequently included in appropriations bills for other federal agencies and the District of Columbia. The bill makes these restrictions permanent and extends the restrictions to all federal funds (rather than specific agencies).
+
+>The bill's restrictions regarding the use of federal funds do not apply in cases of rape, incest, or where a physical disorder, injury, or illness endangers a woman's life unless an abortion is performed. The Hyde Amendment provides the same exceptions.
+
+>The bill also prohibits qualified health plans from including coverage for abortions. Currently, qualified health plans may cover abortion, but the portion of the premium attributable to abortion coverage is not eligible for subsidies.
+
+## OpenAI Playground Summarization Prompt
+
+Sections 101 and 102 of this bill were added to the https://beta.openai.com/playground?mode=edit[OpenAI playground] with the instruction:
+"Summarize this text. Make sure that the summary is accurate and covers all of the sections."
+<img width="1588" alt="image" src="https://user-images.githubusercontent.com/217356/214508874-04355884-ceff-4ea5-923a-99ef2d41880a.png">
+
+## OpenAI Playground Result (paragraph by paragraph)
+
+The result was as follows:
+
+```
+Summary
+
+This bill would make it illegal for federal funds to be used to pay for any health care service that includes an abortion. 
+
+This would include the federal contribution to Medicaid, CHIP, and the ACA health exchanges.
+
+It would also include any health care service provided under the TRICARE program.
+
+It would prohibit any federal facility from providing or paying for any health care service that includes an abortion.
+
+This would apply to all federal employees, including those who work for the Department of Veterans Affairs and the Indian Health Service.
+
+It would also apply to the Peace Corps.
+
+It would prohibit any federal employee from providing such a service.
+
+This would mean that certain veterans who rely on the VA for their health care would have to pay out of pocket for any abortion.
+
+It would prohibit states from using their own matching funds to purchase coverage of abortion in the ACA health exchanges.
+
+It would prohibit any funds authorized or appropriated by federal law from being used to purchase coverage of abortion in the ACA health exchanges.
+
+It would prohibit any federal funds from being used to purchase such coverage in the Medicaid or CHIP programs.
+
+It would prohibit any federal funds from being used to purchase such coverage in the TRICARE program.
+
+It would prohibit any federal funds from being used to purchase such coverage in a federal employee health benefits plan.
+
+It would prohibit any federal funds from being used for such coverage in any other federal program.
+
+It would prohibit any federal funds from being used for such coverage in any other federal program.
+
+It would prohibit any federal funds from being used to pay for any health care service that includes an abortion.
+
+It would prohibit any federal funds from being used to pay for any health care service that includes an abortion.
+
+It would prohibit any federal funds from being used to pay for any health care service that includes an abortion.
+
+It would prohibit any federal funds from being used to pay for any health care service that includes an abortion.
+
+It would prohibit any federal funds from being used to pay for any health care service that includes an abortion.
+
+It would prohibit any federal funds from being used to pay for any health care service that includes an abortion.
+
+It would prohibit any federal funds from being used to pay for any health care service that includes an abortion.
+```
+
+### Prompt for historical information
+
+Prompt: `Summarize this text. Make sure that the summary is accurate and includes a discussion of the historical treatment of abortion funding in annual appropriations bills for the Department of Health and Human Services (HHS)`
+
+```
+The No Taxpayer Funding for Abortion Act (or H.R.
+7) is a bill that would make the Hyde Amendment permanent law.
+The amendment temporarily prohibits federal funds from being used for abortion.
+The amendment was first introduced by Congressman Henry Hyde in 1976 and has been renewed annually since.
+The bill was introduced by Rep. Chris Smith (R-NJ) on January 3, 2017.
+The bill is a top priority of the Trump administration.
+In 2016, then candidate Donald Trump said he would sign this bill as president.
+President Trump also said he would sign a 20-week abortion ban, which has also been introduced in Congress.
+[1]
+
+The bill has 172 cosponsors and was passed by the House of Representatives in a vote of 238-183 on January 24, 2017[2].
+It has not yet been introduced in the Senate.
+In the House, the bill had the support of all but four Republicans, and the opposition of all but three Democrats.
+The bill is expected to face a filibuster in the Senate.
+To overcome a filibuster the bill would need 60 votes.
+The Republicans hold 52 seats in the Senate.
+Four Republican Senators have indicated they would vote against the bill.
+SEC. 101. PROHIBITING TAXPAYER FUNDED ABORTIONS.
+Title 1, United States Code, is amended by adding at the end the following new chapter:
+
+
+“CHAPTER 4—PROHIBITING TAXPAYER FUNDED ABORTIONS
+
+“301. Prohibition on funding for abortions.
+“302. Prohibition on funding for health benefits plans that cover abortion.
+“303. Limitation on Federal facilities and employees.
+“304. Construction relating to separate coverage.
+“305. Construction relating to the use of non-Federal funds for health coverage.
+“306. Non-preemption of other Federal laws.
+“307. Construction relating to complications arising from abortion.
+“308. Treatment of abortions related to rape, incest, or preserving the life of the mother.
+“309. Application to District of Columbia.
+
+“$ 301. Prohibition on funding for abortions
+“No funds authorized or appropriated by Federal law, and none of the funds in any trust fund to which funds are authorized or appropriated by Federal law, shall be expended for any abortion.
+
+
+“$ 302. Prohibition on funding for health benefits plans that cover abortion
+“None of the funds authorized or appropriated by Federal law, and none of the funds in any trust fund to which funds are authorized or appropriated by Federal law, shall be expended for health benefits coverage that includes coverage of abortion.
+
+
+“$ 303. Limitation on Federal facilities and employees
+“No health care service furnished—
+
+“(1) by or in a health care facility owned or operated by the Federal Government; or
+
+“(2) by any physician or other individual employed by the Federal Government to provide health care services within the scope of the physician’s or individual’s employment,
+
+may include abortion.
+
+“$ 304. Construction relating to separate coverage
+“Nothing in this chapter shall be construed as prohibiting any individual, entity, or State or locality from purchasing separate abortion coverage or health benefits coverage that includes abortion so long as such coverage is paid for entirely using only funds not authorized or appropriated by Federal law and such coverage shall not be purchased using matching funds required for a federally subsidized program, including a State’s or locality’s contribution of Medicaid matching funds.
+
+
+“$ 305. Construction relating to the use of non-Federal funds for health coverage
+“Nothing in this chapter shall be construed as restricting the ability of any non-Federal health benefits coverage provider from offering abortion coverage, or the ability of a State or locality to contract separately with such a provider for such coverage, so long as only funds not authorized or appropriated by Federal law are used and such coverage shall not be purchased using matching funds required for a federally subsidized program, including a State’s or locality’s contribution of Medicaid matching funds.
+
+
+“$ 306. Non-preemption of other Federal laws
+“Nothing in this chapter shall repeal, amend, or have any effect on any other Federal law to the extent such law imposes any limitation on the use of funds for abortion or for health benefits coverage that includes coverage of abortion, beyond the limitations set forth in this chapter.
+
+
+“$ 307. Construction relating to complications arising from abortion
+“Nothing in this chapter shall be construed to apply to the treatment of any infection, injury, disease, or disorder that has been caused by or exacerbated by the performance of an abortion. This rule of construction shall be applicable without regard to whether the abortion was performed in accord with Federal or State law, and without regard to whether funding for the abortion is permissible under section 308.
+
+
+“$ 308. Treatment of abortions related to rape, incest, or preserving the life of the mother
+“The limitations established in sections 301, 302, and 303 shall not apply to an abortion—
+
+“(1) if the pregnancy is the result of an act of rape or incest; or
+
+“(2) in the case where a woman suffers from a physical disorder, physical injury, or physical illness that would, as certified by a physician, place the woman in danger of death unless an abortion is performed, including a life-endangering physical condition caused by or arising from the pregnancy itself.
+
+
+“$ 309. Application to District of Columbia
+“In this chapter:
+
+“(1) Any reference to funds appropriated by Federal law shall be treated as including any amounts within the budget of the District of Columbia that have been approved by an Act of Congress pursuant to section 446 of the District of Columbia Home Rule Act (or any applicable successor Federal law).
+
+“(2) The term ‘Federal Government’ includes the government of the District of Columbia.”.
+
+
+SEC. 102. AMENDMENT TO TABLE OF CHAPTERS.
+The table of chapters for title 1, United States Code, is amended by adding at the end the following new item:
+
+“4. Prohibiting taxpayer funded abortions 301”.
+```
