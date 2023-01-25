@@ -2,7 +2,13 @@
 
 ## Introduction
 
-The aims of this project are to:
+The aims of this project are to investigate the use of machine learning for summarization of Congressional bills. Initial investigations show that most existing summarization models produce summaries with significant inaccuracies. However, newer large language models (LLMs), such as GPT 3.5 from OpenAI represent a leap forward in providing a working baseline for summarization. An 'out-of-the-box' approach to this task is likely to fail or produce wrong results (e.g. summaries that mischaracterize significant exceptions in legislation). 
+
+However, there are powerful opportunities to combine the knowledge of experts, such as attorneys in the Congresssional Research Service, with specialized workflow processes to produce much higher-value analysis of bills than either human experts or the AI systems could do alone. A key component of such systems is to provide a workflow interface where experts can easily interact with model output, correct it and produce an edited final product or summary. 
+
+One such interface would a) identify similar bills, b) find previous summaries written for the bills, c) compare the bills, c) summarize the differences between the similar bills, and d) update the prior summary with the differences between the bills.
+
+## Methodology
 
 * Generate a dataset consisting of a) U.S. Congressional bills and b) the summaries prepared by subject matter experts at the Congressional Research Service. The dataset will be configurable to include only bills of a certain size, measured by number of sections. The initial dataset consists of bills that are 10 sections or fewer in length.
 * Prepare the dataset to be hosted on HuggingFace, a platform for Machine Learning datasets and models. This Congressional summary dataset is similar to the earlier dataset https://huggingface.co/datasets/billsum[here].
