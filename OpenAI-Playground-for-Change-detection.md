@@ -1,0 +1,9 @@
+Identify the text changes between the first and second paragraphs below. Describe the relevance of the changes.
+
+The bona fide factor defense described in subparagraph (A)(iv) shall apply only if the employer demonstrates that such factor (i) is not based upon or derived from a sex-based differential in compensation; (ii) is job-related with respect to the position in question; (iii) is consistent with business necessity; and (iv) accounts for the entire differential in compensation at issue. Such defense shall not apply where the employee demonstrates that an alternative employment practice exists that would serve the same business purpose without producing such differential and that the employer has refused to adopt such alternative practice.
+
+
+The bona fide factor defense described in subparagraph (A)(iv) shall apply only if the employer demonstrates that such factor (i) is not based upon or derived from a sex-based differential in compensation;  (ii) is consistent with business necessity; and (iii) accounts for the entire differential in compensation at issue. Such defense shall not apply where the employee demonstrates that an alternative employment practice exists that would serve the same business purpose without producing such differential and that the employer has refused to adopt such alternative practice.
+
+
+>The main difference between the two paragraphs is that the second paragraph has removed the requirement that the factor must be job-related with respect to the position in question. The relevance of this change is that it allows employers to use a bona fide factor defense even if it is not necessarily job-related, as long as it meets the other criteria in the paragraph.
